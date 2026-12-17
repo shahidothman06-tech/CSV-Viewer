@@ -68,7 +68,7 @@ fun EditCellSheet(
         SheetTitle(stringResource(R.string.edit_cell))
         OutlinedTextField(value, { value = it }, Modifier.fillMaxWidth().focusRequester(focus),
             label = { Text(stringResource(R.string.edit_cell_label, column, rowNumber)) }, maxLines = 5)
-        LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
+        LaunchedEffect(Unit) { try { focus.requestFocus() } catch (e: IllegalStateException) { } }
         Button(onClick = { onSave(value) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(R.string.save)) }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             OutlinedButton(onClick = onDuplicate, Modifier.weight(1f).heightIn(min = 48.dp)) { Text(stringResource(R.string.duplicate_row)) }

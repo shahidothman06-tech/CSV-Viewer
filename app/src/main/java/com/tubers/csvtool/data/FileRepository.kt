@@ -18,10 +18,12 @@ class FileRepository(private val resolver: ContentResolver) {
     data class Loaded(val table: CsvTable, val name: String, val delimiter: Char, val charset: String)
 
     fun displayName(uri: Uri): String {
-        runCatching {
+        try {
             resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
                 if (c.moveToFirst()) return c.getString(0)
             }
+        } catch (e: Exception) {
+            // Fall back to the path below.
         }
         return uri.lastPathSegment?.substringAfterLast('/') ?: "file.csv"
     }
@@ -29,8 +31,11 @@ class FileRepository(private val resolver: ContentResolver) {
     /** Keeps read (and, if granted, write) access across restarts for files picked with the system picker. */
     fun persistPermission(uri: Uri) {
         val rw = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-        runCatching { resolver.takePersistableUriPermission(uri, rw) }
-            .onFailure { runCatching { resolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) } }
+        try {
+            resolver.takePersistableUriPermission(uri, rw)
+        } catch (e: SecurityException) {
+            try { resolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) } catch (e2: SecurityException) { }
+        }
     }
 
     fun canWrite(uri: Uri): Boolean =

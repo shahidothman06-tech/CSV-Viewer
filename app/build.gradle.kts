@@ -5,7 +5,12 @@ plugins {
 
 android {
     namespace = "com.tubers.csvtool"
-    compileSdk = 36
+    // Compose 1.13 / material3 1.5 / core 1.20 need compileSdk 37.1. targetSdk 36 meets Play's 2026 requirement.
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.tubers.csvtool"

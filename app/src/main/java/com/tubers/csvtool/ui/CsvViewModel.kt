@@ -294,7 +294,7 @@ class CsvViewModel(app: Application, private val saved: SavedStateHandle) : Andr
             app.contentResolver.persistedUriPermissions.forEach {
                 val flags = (if (it.isReadPermission) android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION else 0) or
                     (if (it.isWritePermission) android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION else 0)
-                runCatching { app.contentResolver.releasePersistableUriPermission(it.uri, flags) }
+                try { app.contentResolver.releasePersistableUriPermission(it.uri, flags) } catch (e: SecurityException) { }
             }
             settingsRepo.clearAll()
             File(app.cacheDir, "exports").deleteRecursively()
