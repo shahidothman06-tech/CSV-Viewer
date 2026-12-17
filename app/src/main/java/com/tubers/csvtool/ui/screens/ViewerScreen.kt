@@ -15,7 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -214,9 +214,9 @@ private fun TableView(
                         }
                     }
                 }
-                items(visible, key = { it }) { r ->
+                itemsIndexed(visible, key = { _, r -> r }) { pos, r ->
                     val row = table.rows[r]
-                    Row(Modifier.background(if (r % 2 == 1) colors.surfaceContainer else colors.surfaceContainerLowest)) {
+                    Row(Modifier.background(if (pos % 2 == 1) colors.surfaceContainer else colors.surfaceContainerLowest)) {
                         if (showRowNumbers) HeaderBox(rnWidth, rowHeight) {
                             Text((r + 1).toString(), color = colors.onSurfaceVariant, style = MaterialTheme.typography.labelSmall)
                         }
