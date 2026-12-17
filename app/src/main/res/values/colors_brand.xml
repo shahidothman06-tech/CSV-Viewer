@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Icon background (decorative, not for text) -->
+    <color name="brand_orange">#F97316</color>
+    <!-- UI accent: passes 4.5:1 contrast with white text -->
+    <color name="brand_primary">#C2410C</color>
+    <color name="brand_on_primary">#FFFFFF</color>
+    <color name="splash_background">#FFFFFF</color>
+</resources>

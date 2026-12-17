@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CSV Tool</string>
+    <string name="tagline">View, edit and convert spreadsheets</string>
+    <string name="untitled_file">untitled.csv</string>
+
+    <!-- Home -->
+    <string name="open_file">Open file</string>
+    <string name="new_csv">New CSV</string>
+    <string name="recent_files">Recent files</string>
+    <string name="no_recent_files">No recent files. Tap Open file to start.</string>
+    <string name="recent_meta">%1$d rows · %2$d columns</string>
+    <string name="remove_from_recents">Remove from recent files</string>
+    <string name="tools">Tools</string>
+    <string name="tool_convert">Convert</string>
+    <string name="tool_convert_desc">CSV, TSV, Excel, JSON, PDF, HTML</string>
+    <string name="tool_find">Find and replace</string>
+    <string name="tool_find_desc">Across every cell</string>
+    <string name="tool_dedupe">Remove duplicates</string>
+    <string name="tool_dedupe_desc">Clean repeated rows</string>
+    <string name="tool_stats">Column stats</string>
+    <string name="tool_stats_desc">Sum, average, unique</string>
+    <string name="open_a_file_first">Open or create a file first</string>
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="loading">Loading</string>
+
+    <!-- Viewer -->
+    <string name="summary_all">%1$d rows · %2$d columns</string>
+    <string name="summary_filtered">%1$d of %2$d rows · %3$d columns</string>
+    <string name="unsaved">Unsaved</string>
+    <string name="undo">Undo</string>
+    <string name="save">Save</string>
+    <string name="save_as">Save as</string>
+    <string name="export">Export</string>
+    <string name="more_options">More options</string>
+    <string name="search_cells">Search all cells</string>
+    <string name="clear_search">Clear search</string>
+    <string name="filter">Filter</string>
+    <string name="filter_by">Filter by %1$s</string>
+    <string name="filter_all">All</string>
+    <string name="filter_choose_column">Choose a column to filter</string>
+    <string name="filter_too_many">This column has too many different values to list. Use search instead.</string>
+    <string name="clear_filter">Clear filter</string>
+    <string name="sort_by">Sort by %1$s</string>
+    <string name="sorted_asc">sorted ascending</string>
+    <string name="sorted_desc">sorted descending</string>
+    <string name="no_rows_match">No rows match. Clear the search or filter.</string>
+    <string name="add_row">Row</string>
+    <string name="add_column">Column</string>
+    <string name="row_number_header">#</string>
+    <string name="cell_description">Row %1$d, %2$s: %3$s. Double tap to edit.</string>
+    <string name="empty_cell">empty</string>
+
+    <!-- Edit sheet -->
+    <string name="edit_cell">Edit cell</string>
+    <string name="edit_cell_label">%1$s · row %2$d</string>
+    <string name="duplicate_row">Duplicate row</string>
+    <string name="delete_row">Delete row</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Column sheet -->
+    <string name="column_options">Column</string>
+    <string name="column_name">Column name</string>
+    <string name="rename">Rename</string>
+    <string name="delete_column">Delete column</string>
+    <string name="add_column_title">Add column</string>
+    <string name="column_name_hint">e.g. Status</string>
+
+    <!-- Find -->
+    <string name="find">Find</string>
+    <string name="replace_with">Replace with</string>
+    <string name="match_case">Match case</string>
+    <string name="replace_all">Replace all</string>
+    <string name="matches_count">%1$d cells match</string>
+
+    <!-- Export -->
+    <string name="export_title">Export %1$s</string>
+    <string name="export_note">%1$d rows and %2$d columns</string>
+    <string name="save_to_device">Save to device</string>
+    <string name="share">Share</string>
+    <string name="share_chooser">Share file</string>
+    <string name="format_csv">CSV</string>
+    <string name="format_tsv">TSV</string>
+    <string name="format_excel">Excel</string>
+    <string name="format_json">JSON</string>
+    <string name="format_pdf">PDF</string>
+    <string name="format_html">HTML</string>
+
+    <!-- Stats -->
+    <string name="stats_title">Column stats</string>
+    <string name="type_number">Number</string>
+    <string name="type_text">Text</string>
+    <string name="stat_sum">Sum</string>
+    <string name="stat_average">Average</string>
+    <string name="stat_min">Min</string>
+    <string name="stat_max">Max</string>
+    <string name="stat_filled">Filled</string>
+    <string name="stat_unique">Unique</string>
+    <string name="stat_most_common">Most common</string>
+    <string name="stat_filled_value">%1$d of %2$d</string>
+
+    <!-- Settings -->
+    <string name="appearance">Appearance</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="table_density">Table density</string>
+    <string name="density_comfortable">Comfortable</string>
+    <string name="density_compact">Compact</string>
+    <string name="show_row_numbers">Show row numbers</string>
+    <string name="show_row_numbers_desc">The # column in the table</string>
+    <string name="opening_files">Opening files</string>
+    <string name="delimiter">Delimiter</string>
+    <string name="delim_auto">Auto</string>
+    <string name="delim_comma">Comma</string>
+    <string name="delim_semicolon">Semicolon</string>
+    <string name="delim_tab">Tab</string>
+    <string name="delim_pipe">Pipe</string>
+    <string name="encoding">Text encoding</string>
+    <string name="enc_auto">Auto</string>
+    <string name="first_row_header">First row is the header</string>
+    <string name="first_row_header_desc">Use row 1 as column names</string>
+    <string name="auto_save">Auto-save edits</string>
+    <string name="auto_save_desc">Write changes back to the opened file</string>
+    <string name="settings_apply_next_open">Applies the next time you open a file</string>
+    <string name="default_export">Default export format</string>
+    <string name="privacy_data">Privacy and data</string>
+    <string name="keep_recents">Keep recent files list</string>
+    <string name="keep_recents_desc">Stored only on this phone</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="clear_app_data">Clear app data</string>
+    <string name="clear_app_data_title">Clear app data?</string>
+    <string name="clear_app_data_body">This removes your recent files list and resets settings. Your files on the phone are not deleted.</string>
+    <string name="clear">Clear</string>
+    <string name="about">About</string>
+    <string name="rate_app">Rate the app</string>
+    <string name="send_feedback">Send feedback</string>
+    <string name="version">Version</string>
+    <string name="no_data_collected">CSV Tool works offline. Your files never leave your phone unless you share them.</string>
+
+    <!-- Set these before release. Leave empty to hide the row. -->
+    <string name="privacy_policy_url" translatable="false"></string>
+    <string name="support_email" translatable="false"></string>
+
+    <!-- Messages -->
+    <string name="msg_file_too_large">This file is larger than 50 MB and can\'t be opened.</string>
+    <string name="msg_no_access">The app no longer has access to this file. Open it again.</string>
+    <string name="msg_open_failed">Couldn\'t open this file.</string>
+    <string name="msg_new_file">New file created. Tap a cell to type.</string>
+    <string name="msg_undone">Undone</string>
+    <string name="msg_column_deleted">Column deleted</string>
+    <string name="msg_row_duplicated">Row duplicated</string>
+    <string name="msg_row_deleted">Row %1$d deleted</string>
+    <string name="msg_column_added">Column \"%1$s\" added</string>
+    <string name="msg_no_duplicates">No duplicate rows found</string>
+    <string name="msg_duplicates_removed">%1$d duplicate rows removed</string>
+    <string name="msg_nothing_replaced">Nothing to replace</string>
+    <string name="msg_replaced">Replaced in %1$d cells</string>
+    <string name="msg_saved">Saved</string>
+    <string name="msg_save_failed">Couldn\'t save. Use Save as instead.</string>
+    <string name="msg_exported">Saved %1$s</string>
+    <string name="msg_export_failed">Export failed</string>
+    <string name="msg_data_cleared">App data cleared</string>
+    <string name="msg_no_app">No app found to open this</string>
+</resources>
