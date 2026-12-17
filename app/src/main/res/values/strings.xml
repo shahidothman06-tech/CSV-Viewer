@@ -141,8 +141,8 @@
     <string name="no_data_collected">CSV Tool works offline. Your files never leave your phone unless you share them.</string>
 
     <!-- Set these before release. Leave empty to hide the row. -->
-    <string name="privacy_policy_url" translatable="false"></string>
-    <string name="support_email" translatable="false"></string>
+    <string name="privacy_policy_url" translatable="false">https://bvrrecorder.blogspot.com/2026/12/csv-tool-privacy-policy.html</string>
+    <string name="support_email" translatable="false">mailtosarwar359@gmail.com</string>
 
     <!-- Messages -->
     <string name="msg_file_too_large">This file is larger than 50 MB and can\'t be opened.</string>
