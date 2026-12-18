@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
@@ -20,6 +21,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -144,12 +146,29 @@ fun ExportFormat.labelRes(): Int = when (this) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ExportSheet(name: String, rows: Int, columns: Int, initial: ExportFormat, onDismiss: () -> Unit,
+fun ExportSheet(name: String, rows: Int, shownRows: Int, columns: Int, initial: ExportFormat,
+                shownOnlyInitial: Boolean, onShownOnlyChange: (Boolean) -> Unit, onDismiss: () -> Unit,
                 onSave: (ExportFormat) -> Unit, onShare: (ExportFormat) -> Unit) {
     var fmt by rememberSaveable { mutableStateOf(initial) }
+    var shownOnly by rememberSaveable { mutableStateOf(shownOnlyInitial) }
+    val filtered = shownRows < rows
     Sheet(onDismiss) {
         SheetTitle(stringResource(R.string.export_title, name))
-        Text(stringResource(R.string.export_note, rows, columns), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (filtered) {
+            // A search or filter is on: let the person choose which rows to export, every time.
+            listOf(true, false).forEach { option ->
+                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                    .selectable(selected = shownOnly == option, role = Role.RadioButton,
+                        onClick = { shownOnly = option; onShownOnlyChange(option) }),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    RadioButton(selected = shownOnly == option, onClick = null)
+                    Text(if (option) stringResource(R.string.export_shown_rows, shownRows, rows)
+                         else stringResource(R.string.export_all_rows, rows), Modifier.padding(start = 8.dp))
+                }
+            }
+        }
+        val count = if (filtered && shownOnly) shownRows else rows
+        Text(stringResource(R.string.export_note, count, columns), color = MaterialTheme.colorScheme.onSurfaceVariant)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ExportFormat.entries.forEach { f ->
                 FilterChip(selected = fmt == f, onClick = { fmt = f }, label = { Text(stringResource(f.labelRes())) },

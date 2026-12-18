@@ -244,6 +244,15 @@ class CsvViewModel(app: Application, private val saved: SavedStateHandle) : Andr
         }
     }
 
+    /** When true and a search or filter hides rows, export and share write only the rows shown. */
+    var exportShownRowsOnly: Boolean = true
+
+    private fun tableForExport(d: Document): Pair<com.tubers.csvtool.data.CsvTable, Boolean> {
+        val shown = visibleRows.value
+        val partial = exportShownRowsOnly && shown.size < d.table.rowCount
+        return if (partial) d.table.copy(rows = shown.map { d.table.rows[it] }) to true else d.table to false
+    }
+
     fun suggestedName(format: ExportFormat): String {
         val base = _doc.value?.name?.substringBeforeLast('.')?.ifBlank { null } ?: "table"
         return "$base.${format.extension}"
@@ -255,8 +264,10 @@ class CsvViewModel(app: Application, private val saved: SavedStateHandle) : Andr
         viewModelScope.launch {
             _busy.value = true
             try {
-                files.export(uri, d.table, format, d.name)
-                if (format == ExportFormat.CSV && d.uri == null) {
+                val (table, partial) = tableForExport(d)
+                files.export(uri, table, format, d.name)
+                // A filtered export is a separate file; don't make it the open document.
+                if (format == ExportFormat.CSV && d.uri == null && !partial) {
                     files.persistPermission(uri)
                     _doc.update { it?.copy(uri = uri, name = files.displayName(uri), dirty = false) }
                     saved[KEY_URI] = uri.toString()
@@ -276,7 +287,8 @@ class CsvViewModel(app: Application, private val saved: SavedStateHandle) : Andr
             kotlinx.coroutines.withContext(Dispatchers.IO) {
                 val dir = File(app.cacheDir, "exports").apply { mkdirs(); listFiles()?.forEach { it.delete() } }
                 val f = File(dir, suggestedName(format))
-                f.outputStream().use { FileRepository.writeFormat(it, d.table, format, d.name) }
+                val table = tableForExport(d).first
+                f.outputStream().use { FileRepository.writeFormat(it, table, format, d.name) }
                 FileProvider.getUriForFile(app, app.packageName + ".fileprovider", f)
             }
         }.onFailure { say(R.string.msg_export_failed) }.getOrNull()

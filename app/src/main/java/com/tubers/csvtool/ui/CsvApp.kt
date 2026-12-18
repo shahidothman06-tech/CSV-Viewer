@@ -50,6 +50,7 @@ fun CsvApp(vm: CsvViewModel) {
     val message by vm.message.collectAsStateWithLifecycle()
     val doc by vm.doc.collectAsStateWithLifecycle()
     val settings by vm.settings.collectAsStateWithLifecycle()
+    val visibleRows by vm.visibleRows.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
@@ -89,15 +90,15 @@ fun CsvApp(vm: CsvViewModel) {
                 Screen.HOME -> HomeScreen(
                     vm = vm,
                     onOpen = { openLauncher.launch(OPEN_TYPES) },
-                    onConvert = { needsFile { showExport = true } },
+                    onConvert = { needsFile { vm.exportShownRowsOnly = true; showExport = true } },
                     onFind = { needsFile { vm.go(Screen.VIEWER); showFind = true } },
                     onDedupe = { needsFile { vm.go(Screen.VIEWER); vm.removeDuplicates() } },
                     onStats = { needsFile { vm.go(Screen.STATS) } },
                 )
                 Screen.VIEWER -> ViewerScreen(
                     vm = vm,
-                    onExport = { showExport = true },
-                    onSaveAs = { startExport(ExportFormat.CSV) },
+                    onExport = { vm.exportShownRowsOnly = true; showExport = true },
+                    onSaveAs = { vm.exportShownRowsOnly = false; startExport(ExportFormat.CSV) },
                     onFind = { showFind = true },
                 )
                 Screen.STATS -> StatsScreen(vm)
@@ -116,8 +117,11 @@ fun CsvApp(vm: CsvViewModel) {
         ExportSheet(
             name = doc!!.name,
             rows = doc!!.table.rowCount,
+            shownRows = visibleRows.size,
             columns = doc!!.table.columnCount,
             initial = settings.defaultExport,
+            shownOnlyInitial = vm.exportShownRowsOnly,
+            onShownOnlyChange = { vm.exportShownRowsOnly = it },
             onDismiss = { showExport = false },
             onSave = { startExport(it) },
             onShare = { format ->

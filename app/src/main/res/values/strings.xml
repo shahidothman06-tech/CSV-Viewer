@@ -76,6 +76,8 @@
 
     <!-- Export -->
     <string name="export_title">Export %1$s</string>
+    <string name="export_shown_rows">Only rows shown (%1$d of %2$d)</string>
+    <string name="export_all_rows">All rows (%1$d)</string>
     <string name="export_note">%1$d rows and %2$d columns</string>
     <string name="save_to_device">Save to device</string>
     <string name="share">Share</string>
